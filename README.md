@@ -2,7 +2,7 @@
 
 Manage your own Linux servers from a conversation with Claude, ChatGPT, Cursor, Kiro, Grok Build, Gemini CLI or Antigravity: run commands over SSH, read and write files over SFTP, query databases, and watch server health and alerts — through the [Termalin](https://termal.in) connector, without pasting an SSH key or a password into the chat.
 
-This plugin bundles the Termalin MCP connector (`https://termal.in/mcp`) with five skills that teach the agent how to use it well:
+This plugin is ten skills that teach Claude how to use the Termalin connector well. The connector itself is a separate entry in the Claude directory ([Termalin](https://claude.ai/directory/termalin)); the plugin runs nothing and connects to nothing on its own.
 
 | Skill | What it does |
 | --- | --- |
@@ -20,14 +20,14 @@ This plugin bundles the Termalin MCP connector (`https://termal.in/mcp`) with fi
 ## Use it
 
 1. Sign in at [termal.in](https://termal.in/account) and install a Connector on a server (one command, no inbound port). The Connector is part of Pro; a new account gets a 14-day Pro trial, no card needed.
-2. Add this plugin, then connect the Termalin connector from the plugin's **Connectors** tab and approve access on the consent screen.
+2. Connect the Termalin connector from the Claude directory ([claude.ai/directory/termalin](https://claude.ai/directory/termalin)) and approve access on the consent screen; in Claude Code: `claude mcp add --transport http termalin https://termal.in/mcp`. Then add this plugin.
 3. Ask Claude: "Are all my servers online?", "Check disk space on prod", "Tail the nginx error log and explain the errors", "What's in the orders table?", "I just deployed the API, is it fine?".
 
 Each connection has a policy you set in your Termalin account (full access, an allowlist of commands, or read-only), a note that tells Claude what to be careful with on that server, and a full audit trail of every command. You can disconnect Claude from your account page at any time.
 
 ## Install in other agents
 
-The repository's main branch carries a manifest for each plugin format (this `claude-directory` branch holds only the Claude plugin, as the Claude directory requires), so one install works everywhere; the MCP server is the same `https://termal.in/mcp` and signs you in with OAuth on first use.
+The repository's main branch carries a manifest for each plugin format (this `claude-directory` branch holds only the Claude plugin: the skills, as the Claude directory lists the connector separately), so one install works everywhere; the MCP server is the same `https://termal.in/mcp` and signs you in with OAuth on first use.
 
 | Agent | How |
 | --- | --- |
@@ -42,7 +42,7 @@ The repository's main branch carries a manifest for each plugin format (this `cl
 
 ## Data
 
-The plugin itself stores nothing and runs no code on your machine. The commands, file contents and query results Claude requests travel from your server through its Termalin Connector to `termal.in` and back to the chat. Access is granted through OAuth from your Termalin account; each command is authenticated with a short-lived certificate issued by Termalin's SSH CA. See the [privacy policy](https://termal.in/privacy) and [terms](https://termal.in/terms).
+The plugin itself stores nothing, runs no code on your machine and declares no server of its own; everything below happens through the Termalin connector you connect yourself. The commands, file contents and query results Claude requests travel from your server through its Termalin Connector to `termal.in` and back to the chat. Access is granted through OAuth from your Termalin account; each command is authenticated with a short-lived certificate issued by Termalin's SSH CA. See the [privacy policy](https://termal.in/privacy) and [terms](https://termal.in/terms).
 
 ## Works with
 

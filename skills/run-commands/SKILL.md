@@ -8,7 +8,7 @@ Termalin runs each command on the user's own server through their Connector, aut
 ## Before running
 
 - Start with `hosts_list` to get server ids and the connection policy (full access, allowlist or read-only) and the server note; follow the note, it is the owner's instruction for this machine.
-- If there are no servers, do not improvise: tell the user to add one at https://termal.in/account (Add → Tunnel gives a one-line Connector install) and stop.
+- If there are no servers, do not improvise: tell the user to add a server in their Termalin account at https://termal.in/account and stop.
 - Pick the login user: the Connector's default unless the user names another. Commands that need root go through `sudo` only when the policy and the user allow it.
 
 ## How to run

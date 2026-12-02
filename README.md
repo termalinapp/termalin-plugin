@@ -20,25 +20,14 @@ This plugin is ten skills that teach Claude how to use the Termalin connector we
 ## Use it
 
 1. Sign in at [termal.in](https://termal.in/account) and install a Connector on a server (one command, no inbound port). The Connector is part of Pro; a new account gets a 14-day Pro trial, no card needed.
-2. Connect the Termalin connector from the Claude directory ([claude.ai/directory/termalin](https://claude.ai/directory/termalin)) and approve access on the consent screen; in Claude Code: `claude mcp add --transport http termalin https://termal.in/mcp`. Then add this plugin.
+2. Connect the Termalin connector from the Claude directory ([claude.ai/directory/termalin](https://claude.ai/directory/termalin)) and approve access on the consent screen. Then add this plugin.
 3. Ask Claude: "Are all my servers online?", "Check disk space on prod", "Tail the nginx error log and explain the errors", "What's in the orders table?", "I just deployed the API, is it fine?".
 
 Each connection has a policy you set in your Termalin account (full access, an allowlist of commands, or read-only), a note that tells Claude what to be careful with on that server, and a full audit trail of every command. You can disconnect Claude from your account page at any time.
 
-## Install in other agents
+## Other agents
 
-The repository's main branch carries a manifest for each plugin format (this `claude-directory` branch holds only the Claude plugin: the skills, as the Claude directory lists the connector separately), so one install works everywhere; the MCP server is the same `https://termal.in/mcp` and signs you in with OAuth on first use.
-
-| Agent | How |
-| --- | --- |
-| Claude (claude.ai, Claude Desktop, Cowork) | [Termalin in the Claude directory](https://claude.ai/directory/termalin) |
-| Claude Code | `/plugin marketplace add termalinapp/termalin-plugin`, then `/plugin install termalin@termalin` |
-| ChatGPT and Codex | Termalin in the ChatGPT app directory; the `chatgpt/` folder is that package |
-| Cursor, Kiro and other [Agent Plugins](https://agent-plugins.org) clients | Root `plugin.json` + `mcp.json`; install from this repository URL or from the marketplace once listed |
-| Gemini CLI | `gemini extensions install https://github.com/termalinapp/termalin-plugin` |
-| Antigravity | `agy plugin install https://github.com/termalinapp/termalin-plugin` |
-| Grok Build | `/plugin` marketplace, or install from this repository URL |
-| Grok, Gemini, Mistral Le Chat, Perplexity, VS Code, Zed and any other MCP client | Add a custom connector with the URL `https://termal.in/mcp` ([instructions](https://termal.in/mcp/)) |
+The repository's main branch carries the manifests for other plugin formats (ChatGPT, Cursor, Kiro, Gemini CLI, Antigravity, Grok Build). This `claude-directory` branch holds only the Claude plugin: the skills, because the Claude directory lists the Termalin connector separately and that connector is the only server these skills use.
 
 ## Data
 

@@ -17,11 +17,9 @@ This plugin is ten skills that teach Claude how to use the Termalin connector we
 | internal-sites | Opens Grafana, Portainer or another internal web service from your Termalin account, without opening a port. |
 | remote-desktop | Works on Windows, Linux or Mac desktops you open for AI: screenshot, click, type, one step at a time. |
 
-## Use it
+## How it works
 
-1. Create a Termalin account and add a server to it with a Termalin Connector. The Connector is part of Pro; a new account gets a 14-day Pro trial, no card needed.
-2. Connect the Termalin connector from the Claude directory and approve access. Then add this plugin.
-3. Ask Claude: "Are all my servers online?", "Check disk space on prod", "Read the web server's error log and explain the errors", "What's in the orders table?", "I just released the API, is it fine?".
+The skills need the Termalin connector from the Claude directory and a Termalin account with at least one server in it. Then ask Claude: "Are all my servers online?", "Check disk space on prod", "Read the web server's error log and explain the errors", "What's in the orders table?", "I just released the API, is it fine?".
 
 Each connection has a policy you set in your Termalin account (full access, a list of allowed commands, or read-only), a note that tells Claude what to be careful with on that server, and a record of every command. You can disconnect Claude from your Termalin account at any time.
 

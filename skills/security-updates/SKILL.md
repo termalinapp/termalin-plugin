@@ -1,43 +1,36 @@
 ---
 name: security-updates
-description: Find and install pending updates and fix known vulnerabilities (CVEs) on the user's servers through Termalin. Use when the user asks what needs updating, whether servers are patched, about a specific CVE, about a pending reboot, or wants to update packages on one or many servers.
+description: Find and apply pending updates and fix known vulnerabilities (CVEs) on the user's servers through Termalin. Use when the user asks what needs updating, whether servers are patched, about a specific CVE, about a pending reboot, or wants to update packages on one or many servers.
 ---
 
-Termalin checks every server hourly for pending updates and daily for known vulnerabilities in what is installed. Read that first; install only after the user agrees to a plan.
+Termalin checks every server hourly for pending updates and daily for known vulnerabilities in the software on it. Read that first, and apply updates only after the user agrees to a plan.
 
 ## Look
 
-Call `updates_list`: no arguments for all servers, `host` for one, `tag` for a group (e.g. "prod", "distro:ubuntu"), or `cve` to answer "which servers have CVE-…".
+Call `updates_list`: with no arguments for all servers, with a host for one server, with a tag for a group (for example "prod"), or with a CVE id to answer "which servers have this CVE".
 
-It returns per server: number of updates and security updates, security packages with target versions, whether a reboot is requested, a newer kernel installed but not running, how old the package lists are, and CVEs with severity, the fixed version and whether the flaw is known to be exploited (CISA KEV). It covers Linux (apt, dnf, zypper, apk), Windows, macOS, running containers and application dependencies.
+It returns, per server: the number of updates and of security updates, the security packages with their target versions, whether a reboot is requested, whether a newer kernel is waiting for a reboot, how old the package lists are, and CVEs with their severity, the fixed version and whether the flaw is known to be exploited. It covers Linux, Windows and macOS, running containers and application dependencies.
 
-Report the most urgent first: known-exploited CVEs, then critical and high severity, then pending reboots and stale package lists. Name the package and the fixed version. Keep the rest to counts.
+Report the most urgent first: known-exploited CVEs, then critical and high severity, then pending reboots and stale package lists. Name the package and the fixed version, and keep the rest to counts.
 
 ## Plan
 
-Before installing, write a short plan per server and get a yes:
+Before updating, write a short plan per server and get a yes:
 
-- what will be updated (security only, or everything);
+- what will be updated (security fixes only, or everything);
 - whether a service restarts or the server needs a reboot, and roughly when;
 - for production, one server first, then the rest.
 
-Offer a backup first on servers with data (the `backups` skill, `backup_create` with a label). A CVE in a container image or an app dependency is fixed by rebuilding or upgrading that app, not by the OS package manager: say so.
+Offer a backup first on servers with data (the backups skill, `backup_create` with a label). A CVE in a container image or an app dependency is fixed by rebuilding or upgrading that app, not by the system's package manager; say so.
 
-## Install
+## Apply
 
-Updates take minutes, so use `job_start`, never a single `ssh_exec`, and follow with `job_status`:
-
-- Debian/Ubuntu: `sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get -y upgrade` (security only: `sudo unattended-upgrade -v` when it is installed).
-- RHEL/Alma/Rocky/Fedora: `sudo dnf -y upgrade --security` (or `upgrade`).
-- openSUSE: `sudo zypper -n patch`. Alpine: `sudo apk upgrade`.
-- Windows: `Install-WindowsUpdate` only when the PSWindowsUpdate module is present; otherwise tell the user to run Windows Update.
-
-Keep `-y` and non-interactive flags; a prompt would hang the job.
+Updates take minutes, so always use `job_start`, never a single `ssh_exec`, and follow it with `job_status`. Use the system's own package manager in its non-interactive mode, so that no question can stop the job halfway. Refresh the package lists first, then upgrade either everything or only the security fixes, as agreed. On Windows, use the Windows Update tools that are already present on the server, or ask the user to run Windows Update themselves.
 
 ## Reboot
 
-Never reboot without an explicit yes for that server. After a reboot, wait for the server to come back in `hosts_list`, then check services (`systemctl --failed`) or use the `deploy-check` skill.
+Never reboot without an explicit yes for that server. After a reboot, wait until the server is back in `hosts_list`, then check that no service failed, or use the deploy-check skill.
 
 ## Finish
 
-Call `updates_list` again for the same servers and report what is left. The hourly check may lag, so mention when package lists were last read.
+Call `updates_list` again for the same servers and report what is left. The hourly check may lag behind, so mention when the package lists were last read.

@@ -1,12 +1,10 @@
 {
   "name": "termalin",
   "displayName": "Termalin",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "SSH, SFTP, databases and monitoring for your own servers from Claude: skills that teach Claude how to check server health, triage alerts, run commands safely, verify deployments and query databases through the Termalin connector.",
   "author": {
-    "name": "Termalin",
-    "email": "support@termal.in",
-    "url": "https://termal.in"
+    "name": "Termalin"
   },
   "homepage": "https://termal.in/claude-ssh/",
   "repository": "https://github.com/termalinapp/termalin-plugin",
@@ -29,9 +27,5 @@
     "logs",
     "deploy"
   ],
-  "icon": "./assets/icon.png",
-  "documentationUrl": "https://termal.in/docs/",
-  "supportUrl": "https://termal.in/support/",
-  "privacyPolicyUrl": "https://termal.in/privacy",
-  "termsOfServiceUrl": "https://termal.in/terms"
+  "icon": "./assets/icon.png"
 }

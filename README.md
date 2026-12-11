@@ -13,7 +13,7 @@ This plugin is ten skills that teach Claude how to use the Termalin connector we
 | database-access | Explores and queries Postgres, MySQL or MariaDB, Redis, MongoDB and SQLite on a server, read-only by default. |
 | backups | Checks that a server is backed up, proposes an encrypted backup job for folders and databases (the owner confirms it), and backs up right before a risky change. |
 | security-updates | Lists pending updates and known vulnerabilities, plans the update with you, runs it in the background and checks what is left. |
-| server-setup | Prepares a fresh server step by step: updates, a separate admin user, SSH, firewall, swap, Docker, HTTPS. |
+| server-setup | Prepares a fresh server step by step: updates, a separate admin user, SSH, firewall, swap, Docker, a web server with a certificate. |
 | internal-sites | Opens Grafana, Portainer or another internal web service from your Termalin account, without opening a port. |
 | remote-desktop | Works on Windows, Linux or Mac desktops you open for AI: screenshot, click, type, one step at a time. |
 
@@ -27,4 +27,4 @@ Each connection has a policy you set in your Termalin account (full access, a li
 
 ## Data
 
-The plugin itself stores nothing, runs no code on your machine and declares no server of its own. Everything happens through the Termalin connector you connect yourself: the commands, file contents and query results Claude asks for travel from your server through its Termalin Connector to Termalin and back to the chat. The privacy policy and terms are on the Termalin website.
+The plugin itself stores nothing, runs no code on your machine and declares no server of its own. Everything happens through the Termalin connector you connect yourself: the commands, file contents and query results Claude asks for travel from your server through its Termalin Connector to Termalin and back to the chat. The privacy policy and terms are published by Termalin.

@@ -1,5 +1,7 @@
 # Termalin plugin
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-termalinapp-termalin-plugin-c4625710/badge.svg)](https://www.tensorblock.co/mcp/servers/github-termalinapp-termalin-plugin-c4625710)
+
 Manage your own Linux servers from a conversation with Claude, ChatGPT, Cursor, Kiro, Grok Build, Gemini CLI, Antigravity or Hermes Agent: run commands over SSH, read and write files over SFTP, query databases, and watch server health and alerts — through the [Termalin](https://termal.in) connector, without pasting an SSH key or a password into the chat.
 
 This plugin bundles the Termalin MCP connector (`https://termal.in/mcp`) with ten skills that teach the agent how to use it well:

@@ -1,7 +1,9 @@
 ---
 name: internal-sites
-description: Open a web app that runs only inside a server — Grafana, Portainer, an admin panel, a dev server on localhost:3000, a router page — from the user's Termalin cabinet, without opening ports or exposing it to the internet. Use when the user wants to see or reach an internal dashboard, admin page or local web service on their server.
+description: Open a web app that runs only inside a server (Grafana, Portainer, an admin panel, a dev server on localhost:3000, a router page) from the user's account at Termalin, the paid hosted service operated by TERMALIN LTD, without opening ports or exposing it to the internet. Use only when the user names Termalin or has already selected a Termalin connection for the task, and wants to see or reach an internal dashboard, admin page or local web service on that server. Not for general questions about reaching internal services where the user did not ask for Termalin.
 ---
+
+Termalin is a hosted service at `https://termal.in/mcp`, made and operated by **TERMALIN LTD** (a company registered in England and Wales, number 17634336), which also makes this plugin. It is paid: the connector needs the Pro plan or its 14-day trial. Use this skill only when the user names Termalin or has already selected a Termalin connection for the task, meaning they told you to use Termalin for this work or picked a server from their Termalin account earlier in the conversation. When the user has not chosen Termalin, do not call its tools for a general request; you may say that Termalin is installed and let the user decide.
 
 Termalin can put an internal web service of a server into the owner's cabinet as an "internal site". The owner opens it signed in to Termalin, through the server's Connector; nothing is published to the internet and no port is opened on the server.
 

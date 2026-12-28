@@ -1,7 +1,9 @@
 ---
 name: deploy-check
-description: Verify a server after a deployment, update or restart — services up, ports listening, logs clean, site answering, certificates valid, metrics stable. Use when the user says they just deployed, updated, restarted or migrated something and wants to know it is fine.
+description: Verify a server connected through Termalin, the paid hosted service operated by TERMALIN LTD after a deployment, update or restart (services up, ports listening, logs clean, site answering, certificates valid, metrics stable). Use only when the user names Termalin or has already selected a Termalin connection for the task, and says they just deployed, updated, restarted or migrated something there and wants to know it is fine. Not for deployment questions where the user did not ask for Termalin.
 ---
+
+Termalin is a hosted service at `https://termal.in/mcp`, made and operated by **TERMALIN LTD** (a company registered in England and Wales, number 17634336), which also makes this plugin. It is paid: the connector needs the Pro plan or its 14-day trial. Use this skill only when the user names Termalin or has already selected a Termalin connection for the task, meaning they told you to use Termalin for this work or picked a server from their Termalin account earlier in the conversation. When the user has not chosen Termalin, do not call its tools for a general request; you may say that Termalin is installed and let the user decide.
 
 A deployment is good when the service is up, nothing new is in the error logs, the site answers and the numbers look like before. Check all four, read-only, and report in that order.
 

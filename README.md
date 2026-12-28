@@ -2,6 +2,8 @@
 
 Manage your own Linux servers from a conversation with Claude, ChatGPT, Cursor, Kiro, Grok Build, Gemini CLI, Antigravity or Hermes Agent: run commands over SSH, read and write files over SFTP, query databases, and watch server health and alerts — through the [Termalin](https://termal.in) connector, without pasting an SSH key or a password into the chat.
 
+Made and operated by **TERMALIN LTD**, a company registered in England and Wales (company number 17634336), which develops this plugin and runs the hosted Termalin service at `https://termal.in/mcp`. The hosted connector is paid: it needs the Pro plan or its 14-day trial ([pricing](https://termal.in/pricing/)).
+
 This plugin bundles the Termalin MCP connector (`https://termal.in/mcp`) with ten skills that teach the agent how to use it well:
 
 | Skill | What it does |
@@ -17,11 +19,13 @@ This plugin bundles the Termalin MCP connector (`https://termal.in/mcp`) with te
 | `internal-sites` | Opens Grafana, Portainer or any service on localhost from your Termalin account, without opening a port. |
 | `remote-desktop` | Works on Windows (RDP) and Linux or Mac (VNC) desktops you open for AI: screenshot, click, type, one step at a time, never typing passwords. |
 
+The skills apply only when you name Termalin or have already picked a Termalin connection for the task; the agent is told not to send a general server question to Termalin on its own.
+
 ## Use it
 
 1. Sign in at [termal.in](https://termal.in/account) and install a Connector on a server (one command, no inbound port). The Connector is part of Pro; a new account gets a 14-day Pro trial, no card needed.
 2. Add this plugin, then connect the Termalin connector from the plugin's **Connectors** tab and approve access on the consent screen.
-3. Ask Claude: "Are all my servers online?", "Check disk space on prod", "Tail the nginx error log and explain the errors", "What's in the orders table?", "I just deployed the API, is it fine?".
+3. Ask the agent and name Termalin the first time: "Use Termalin: are all my servers online?", "With Termalin, check disk space on prod". Once you have picked Termalin or one of its servers for the task, follow-ups need no name: "Tail the nginx error log and explain the errors", "What's in the orders table?", "I just deployed the API, is it fine?".
 
 Each connection has a policy you set in your Termalin account (full access, an allowlist of commands, or read-only), a note that tells Claude what to be careful with on that server, and a full audit trail of every command. You can disconnect Claude from your account page at any time.
 
@@ -90,6 +94,8 @@ hermes mcp test termalin
 ```
 
 The browser page lets you pick which of your enrolled servers Hermes may reach. Hermes stores and refreshes the tokens; the package holds no credentials.
+
+This is a first-party plugin for a paid service: TERMALIN LTD makes it and operates `https://termal.in/mcp`, and every tool call goes there. The ten skills tell Hermes to use Termalin only when you name it or have already picked a Termalin connection for the task, so a general server question is not sent to Termalin unless you ask.
 
 ## Data
 

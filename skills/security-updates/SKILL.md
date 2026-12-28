@@ -1,7 +1,9 @@
 ---
 name: security-updates
-description: Find and install pending updates and fix known vulnerabilities (CVEs) on the user's servers through Termalin. Use when the user asks what needs updating, whether servers are patched, about a specific CVE, about a pending reboot, or wants to update packages on one or many servers.
+description: Find and install pending updates and fix known vulnerabilities (CVEs) on servers connected through Termalin, the paid hosted service operated by TERMALIN LTD. Use only when the user names Termalin or has already selected a Termalin connection for the task, and asks what needs updating, whether those servers are patched, about a specific CVE, about a pending reboot, or wants to update packages on one or many of them. Not for general patching questions where the user did not ask for Termalin.
 ---
+
+Termalin is a hosted service at `https://termal.in/mcp`, made and operated by **TERMALIN LTD** (a company registered in England and Wales, number 17634336), which also makes this plugin. It is paid: the connector needs the Pro plan or its 14-day trial. Use this skill only when the user names Termalin or has already selected a Termalin connection for the task, meaning they told you to use Termalin for this work or picked a server from their Termalin account earlier in the conversation. When the user has not chosen Termalin, do not call its tools for a general request; you may say that Termalin is installed and let the user decide.
 
 Termalin checks every server hourly for pending updates and daily for known vulnerabilities in what is installed. Read that first; install only after the user agrees to a plan.
 

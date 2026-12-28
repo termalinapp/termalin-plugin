@@ -1,7 +1,9 @@
 ---
 name: remote-desktop
-description: Work on the user's Windows (RDP) or Linux and Mac (VNC) desktops through Termalin — look at the screen, click, type and use apps that have no command line. Use when the user asks to check or do something on a remote desktop, a Windows server's GUI, an app window, or "my PC at the office".
+description: Work on a Windows (RDP) or Linux and Mac (VNC) desktop that the user opened for AI in Termalin, the paid hosted service operated by TERMALIN LTD (look at the screen, click, type and use apps that have no command line). Use only when the user names Termalin or has already selected a Termalin connection for the task, and asks to check or do something on that remote desktop. Not for general remote desktop requests where the user did not ask for Termalin.
 ---
+
+Termalin is a hosted service at `https://termal.in/mcp`, made and operated by **TERMALIN LTD** (a company registered in England and Wales, number 17634336), which also makes this plugin. It is paid: the connector needs the Pro plan or its 14-day trial. Use this skill only when the user names Termalin or has already selected a Termalin connection for the task, meaning they told you to use Termalin for this work or picked a server from their Termalin account earlier in the conversation. When the user has not chosen Termalin, do not call its tools for a general request; you may say that Termalin is installed and let the user decide.
 
 Termalin opens remote desktops for AI through the user's Connector. The user starts or saves the desktop for AI, can watch every action live, and sees the reason you give. Prefer `ssh_exec` when the task can be done with a command; use the desktop for what only has a GUI.
 

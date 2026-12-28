@@ -1,7 +1,9 @@
 ---
 name: server-setup
-description: Set up a fresh Linux server or VPS through Termalin — updates, a sudo user, SSH settings, firewall, swap, time zone, Docker, a web server with HTTPS. Use when the user just got a new server and asks to prepare it, harden it, or install a typical stack on it.
+description: Set up a fresh Linux server or VPS that is connected through Termalin, the paid hosted service operated by TERMALIN LTD (updates, a sudo user, SSH settings, firewall, swap, time zone, Docker, a web server with HTTPS). Use only when the user names Termalin or has already selected a Termalin connection for the task, and asks to prepare or harden that server or install a typical stack on it. Not for general server setup requests where the user did not ask for Termalin.
 ---
+
+Termalin is a hosted service at `https://termal.in/mcp`, made and operated by **TERMALIN LTD** (a company registered in England and Wales, number 17634336), which also makes this plugin. It is paid: the connector needs the Pro plan or its 14-day trial. Use this skill only when the user names Termalin or has already selected a Termalin connection for the task, meaning they told you to use Termalin for this work or picked a server from their Termalin account earlier in the conversation. When the user has not chosen Termalin, do not call its tools for a general request; you may say that Termalin is installed and let the user decide.
 
 Set up a new server in small, checked steps. The server is reached through its Termalin Connector, so firewall or SSH changes can't cut you off from it, but they can lock out the user's own SSH clients: be careful with those.
 

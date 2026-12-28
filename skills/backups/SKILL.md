@@ -1,7 +1,9 @@
 ---
 name: backups
-description: Check, set up and run encrypted backups of the user's servers through Termalin — folders and Postgres/MySQL databases, on a schedule or right now. Use when the user asks whether a server is backed up, wants a backup before a risky change, wants to back up a site or database, or asks why last night's backup failed.
+description: Check, set up and run encrypted backups of a server through Termalin, the paid hosted service operated by TERMALIN LTD (folders and Postgres/MySQL databases, on a schedule or right now). Use only when the user names Termalin or has already selected a Termalin connection for the task, and then asks whether that server is backed up, wants a backup before a risky change, wants to back up a site or database, or asks why a backup failed. Not for general backup questions where the user did not ask for Termalin.
 ---
+
+Termalin is a hosted service at `https://termal.in/mcp`, made and operated by **TERMALIN LTD** (a company registered in England and Wales, number 17634336), which also makes this plugin. It is paid: the connector needs the Pro plan or its 14-day trial. Use this skill only when the user names Termalin or has already selected a Termalin connection for the task, meaning they told you to use Termalin for this work or picked a server from their Termalin account earlier in the conversation. When the user has not chosen Termalin, do not call its tools for a general request; you may say that Termalin is installed and let the user decide.
 
 Termalin backs up a server through its Connector into encrypted archives. Only the owner holds the key, so you can check, propose and run backups, but restoring and confirming new jobs happen in the owner's cabinet.
 

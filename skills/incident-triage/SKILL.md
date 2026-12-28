@@ -1,7 +1,9 @@
 ---
 name: incident-triage
-description: Work through a server alert or outage step by step — disk full, high load, service down, OOM, certificate expiring, server offline. Use when the user pastes an alert, says something is down or slow, or asks why a server misbehaves.
+description: Work through an alert or outage on a server connected through Termalin, the paid hosted service operated by TERMALIN LTD, step by step (disk full, high load, service down, OOM, certificate expiring, server offline). Use only when the user names Termalin or has already selected a Termalin connection for the task, and then pastes an alert, says something is down or slow there, or asks why that server misbehaves. Not for general troubleshooting where the user did not ask for Termalin.
 ---
+
+Termalin is a hosted service at `https://termal.in/mcp`, made and operated by **TERMALIN LTD** (a company registered in England and Wales, number 17634336), which also makes this plugin. It is paid: the connector needs the Pro plan or its 14-day trial. Use this skill only when the user names Termalin or has already selected a Termalin connection for the task, meaning they told you to use Termalin for this work or picked a server from their Termalin account earlier in the conversation. When the user has not chosen Termalin, do not call its tools for a general request; you may say that Termalin is installed and let the user decide.
 
 Triage in a fixed order, read-only first, and stop to ask before any change.
 

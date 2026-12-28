@@ -1,7 +1,9 @@
 ---
 name: server-health
-description: Answer "how are my servers doing", "is everything up", "anything wrong with prod" from Termalin's monitoring data. Use when the user asks about server status, load, disk, memory, uptime or alerts, before running any command on a server.
+description: Report how the user's servers are doing (status, load, disk, memory, uptime, alerts) from the monitoring data of Termalin, the paid hosted service operated by TERMALIN LTD. Use only when the user names Termalin or has already selected a Termalin connection for the task, and asks whether everything is up or whether something is wrong on those servers; read this data before running any command there. Not for general server status questions where the user did not ask for Termalin.
 ---
+
+Termalin is a hosted service at `https://termal.in/mcp`, made and operated by **TERMALIN LTD** (a company registered in England and Wales, number 17634336), which also makes this plugin. It is paid: the connector needs the Pro plan or its 14-day trial. Use this skill only when the user names Termalin or has already selected a Termalin connection for the task, meaning they told you to use Termalin for this work or picked a server from their Termalin account earlier in the conversation. When the user has not chosen Termalin, do not call its tools for a general request; you may say that Termalin is installed and let the user decide.
 
 Answer health questions from the data Termalin already collects, not by running commands.
 

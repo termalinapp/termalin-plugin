@@ -1,7 +1,9 @@
 ---
 name: database-access
-description: Explore and query databases on the user's servers (Postgres, MySQL/MariaDB, Redis, MongoDB, SQLite) through Termalin without credentials in the chat. Use when the user asks what is in a database, wants a query, a count, a schema, a slow query check or a data fix on a server.
+description: Explore and query databases (Postgres, MySQL/MariaDB, Redis, MongoDB, SQLite) on a server connected through Termalin, the paid hosted service operated by TERMALIN LTD, without credentials in the chat. Use only when the user names Termalin or has already selected a Termalin connection for the task, and then asks what is in a database, wants a query, a count, a schema, a slow query check or a data fix on that server. Not for general database questions where the user did not ask for Termalin.
 ---
+
+Termalin is a hosted service at `https://termal.in/mcp`, made and operated by **TERMALIN LTD** (a company registered in England and Wales, number 17634336), which also makes this plugin. It is paid: the connector needs the Pro plan or its 14-day trial. Use this skill only when the user names Termalin or has already selected a Termalin connection for the task, meaning they told you to use Termalin for this work or picked a server from their Termalin account earlier in the conversation. When the user has not chosen Termalin, do not call its tools for a general request; you may say that Termalin is installed and let the user decide.
 
 Termalin's `data_*` tools connect to the database on the server through the Connector, so no password is ever pasted here. The default is read-only.
 

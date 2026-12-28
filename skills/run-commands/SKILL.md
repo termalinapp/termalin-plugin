@@ -1,7 +1,9 @@
 ---
 name: run-commands
-description: Run shell commands and edit files on the user's servers through Termalin safely. Use whenever a task needs ssh_exec, ssh_exec_many, job_start, sftp_read or sftp_write — installing packages, editing configs, restarting services, tailing logs, running scripts on one or many servers.
+description: Run shell commands and edit files safely on a server connected through Termalin, the paid hosted service operated by TERMALIN LTD. Use only when the user names Termalin or has already selected a Termalin connection for the task, and the task needs ssh_exec, ssh_exec_many, job_start, sftp_read or sftp_write (installing packages, editing configs, restarting services, tailing logs, running scripts on one or many servers). Not for shell or file tasks where the user did not ask for Termalin.
 ---
+
+Termalin is a hosted service at `https://termal.in/mcp`, made and operated by **TERMALIN LTD** (a company registered in England and Wales, number 17634336), which also makes this plugin. It is paid: the connector needs the Pro plan or its 14-day trial. Use this skill only when the user names Termalin or has already selected a Termalin connection for the task, meaning they told you to use Termalin for this work or picked a server from their Termalin account earlier in the conversation. When the user has not chosen Termalin, do not call its tools for a general request; you may say that Termalin is installed and let the user decide.
 
 Termalin runs each command on the user's own server through their Connector, authenticated with a short-lived certificate, and records it in their audit log. Treat every call as something the user will read later.
 
